@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulate a football match from Elo Football or Opta ratings.">
+  <meta name="theme-color" content="#101512">
+  <title>Match simulator · Sim de Foot</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame masthead">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Sim de Foot</span>
+      <span class="model">Elo Football <span aria-hidden="true">·</span> Dixon–Coles</span>
+    </div>
+  </header>
+
+  <main class="frame">
+    <h1>Match simulator</h1>
+
+    <div class="workspace">
+      <form class="panel setup" id="match-form" autocomplete="off">
+        <h2>Fixture</h2>
+        <fieldset class="rating-system">
+          <legend>Rating system</legend>
+          <div class="segments">
+            <input id="ef" type="radio" name="scale" value="ef" checked>
+            <label for="ef">Elo Football</label>
+            <input id="opta" type="radio" name="scale" value="opta">
+            <label for="opta">Opta</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="team">
+          <legend>Home team</legend>
+          <div class="team-fields">
+            <label>Name <span>(optional)</span><input type="text" id="home-name" maxlength="48" placeholder="Home"></label>
+            <label><span class="rating-label">EF rating</span><input type="text" id="home-rating" inputmode="decimal" value="1500" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="team away-team">
+          <legend>Away team</legend>
+          <div class="team-fields">
+            <label>Name <span>(optional)</span><input type="text" id="away-name" maxlength="48" placeholder="Away"></label>
+            <label><span class="rating-label">EF rating</span><input type="text" id="away-rating" inputmode="decimal" value="1450" required></label>
+          </div>
+        </fieldset>
+
+        <details class="seed">
+          <summary>Random seed <span>(optional)</span></summary>
+          <label for="seed" class="sr-only">Random seed</label>
+          <input type="text" inputmode="numeric" id="seed" placeholder="e.g. 42" aria-describedby="seed-hint">
+          <span id="seed-hint">Use the same seed to replay a scoreline.</span>
+        </details>
+
+        <button type="submit" id="simulate">Simulate match</button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+
+      <div class="report" id="report" aria-busy="true">
+        <section class="panel score-panel" aria-labelledby="score-title">
+          <div class="score-caption">
+            <h2 id="score-title">Simulated score</h2>
+            <span id="seed-display"></span>
+          </div>
+          <div class="pitch">
+            <div class="pitch-lines" aria-hidden="true">
+              <span class="midline"></span><span class="centre-circle"></span>
+              <span class="box left-box"></span><span class="box right-box"></span>
+            </div>
+            <div class="scoreboard">
+              <div class="score-side">
+                <span class="side-label">Home</span>
+                <strong id="home-score">–</strong>
+                <span class="team-name" id="home-result-name"></span>
+              </div>
+              <span class="score-divider" aria-hidden="true">:</span>
+              <div class="score-side">
+                <span class="side-label">Away</span>
+                <strong id="away-score">–</strong>
+                <span class="team-name" id="away-result-name"></span>
+              </div>
+            </div>
+          </div>
+          <div class="probability-section">
+            <h3>Match probabilities</h3>
+            <div class="probability-bar" aria-hidden="true">
+              <span id="home-bar"></span><span id="draw-bar"></span><span id="away-bar"></span>
+            </div>
+            <dl class="probabilities">
+              <div><dt>Home win</dt><dd id="home-probability">–</dd></div>
+              <div><dt>Draw</dt><dd id="draw-probability">–</dd></div>
+              <div><dt>Away win</dt><dd id="away-probability">–</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="panel breakdown" aria-labelledby="breakdown-title">
+          <h2 id="breakdown-title">Match breakdown</h2>
+          <table>
+            <thead><tr><td></td><th scope="col">Home</th><th scope="col">Away</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Expected goals (λ)</th><td id="home-xg">–</td><td id="away-xg">–</td></tr>
+              <tr><th scope="row">Starting EF</th><td id="home-ef">–</td><td id="away-ef">–</td></tr>
+              <tr><th scope="row">EF change</th><td id="home-change">–</td><td id="away-change">–</td></tr>
+              <tr><th scope="row">New EF</th><td id="home-new">–</td><td id="away-new">–</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+    <p class="sr-only" id="status" role="status"></p>
+  </main>
+</body>
+</html>
